@@ -74,7 +74,11 @@ dialog{max-width:min(660px,calc(100% - 24px));width:100%;max-height:85dvh;border
 <p class="kicker">Der Winterschmied</p>
 <h1 id="title">Feuer im<br>Frost</h1>
 <p>Im Winterwald brennt noch ein Feuer. Am Amboss warten zwölf Aufträge auf dich.</p>
-<button class="primary" id="start">Schmiede betreten</button>
+<div style="display:flex;flex-wrap:wrap;gap:12px">
+<button class="primary" id="start" hidden>Fortsetzen</button>
+<button class="primary" id="newGame">Neues Spiel</button>
+</div>
+<div id="newHint" style="margin-top:16px;font-size:15px;max-width:38ch;text-shadow:0 1px 5px #111">Abenteuer ab dem Hufeisen. Sterne und Sammlung bleiben erhalten.</div>
 </div>
 </section>
 <section id="game" hidden aria-label="Waldschmiede">
@@ -120,7 +124,7 @@ dialog{max-width:min(660px,calc(100% - 24px));width:100%;max-height:85dvh;border
 <details class="help"><summary>So spielst du</summary>
 <p>Tippe auf den leuchtenden Kreis in der Hütte. Beim Schmieden kannst du auch direkt auf die Markierung in der vergrößerten Ansicht tippen. Jeder Tipp löst einen Schlag aus.</p>
 <button class="quiet" id="challengeMode"></button>
-<p>Im Abenteuermodus warten ab Auftrag 3 neue Aufgaben. Der gemütliche Modus überspringt die zusätzlichen Prüfungen. Jeder Fehlversuch oder Neustart einer Prüfung kostet einen Stern. Im gemütlichen Modus erhältst du einen Stern. In der Sammlung kannst du fertige Stücke erneut schmieden und deine Wertung verbessern.</p>
+<p>Im Abenteuermodus warten schon beim Hufeisen neue Aufgaben. Der gemütliche Modus überspringt die zusätzlichen Prüfungen. Jeder Fehlversuch oder Neustart einer Prüfung kostet einen Stern. Im gemütlichen Modus erhältst du einen Stern. In der Sammlung kannst du fertige Stücke erneut schmieden und deine Wertung verbessern.</p>
 <button class="quiet" id="timing" aria-pressed="false"></button>
 <p>Für mehr Herausforderung kannst du das Timing für die Taste „Zuschlagen“ aktivieren. Dann triffst du mit dieser Taste, wenn der Strich im grünen Feld steht. Die leuchtenden Kreise funktionieren jederzeit.</p></details>
 </section>
@@ -166,12 +170,14 @@ let saved;
 try { saved = JSON.parse(localStorage.getItem(key)); } catch {}
 let completed = Number.isInteger(saved?.completed) ? Math.min(jobs.length,Math.max(0,saved.completed)) : 0;
 let relaxed = saved?.timedButton !== true;
+let nextJob=Number.isInteger(saved?.nextJob) && saved.nextJob>=0 && saved.nextJob<=completed
+  ? saved.nextJob : completed;
 let adventure=saved?.adventure!==false;
 const ratings=Array.from({length:jobs.length},(_,i)=>Number(saved?.ratings?.[i])||0);
 let eligible=adventure;
 let mistakes=0, moves=0, wheels=[], calibrated=false, replay=false, waterStart=0;
 const recipes={
-  2:[8,15,46], 4:[9,17,61], 6:[7,16,53], 8:[11,18,65], 10:[9,14,60], 11:[8,13,63]
+  0:[5,10,30], 2:[8,15,46], 4:[9,17,61], 6:[7,16,53], 8:[11,18,65], 10:[9,14,60], 11:[8,13,63]
 };
 const mechanisms={7:[2,1,3],9:[3,2,1],10:[1,3,2,2],11:[2,3,3,1]};
 const timedWater=()=>adventure&&[3,5,8,9,11].includes(index);
@@ -200,7 +206,7 @@ const job = () => jobs[index];
 const now = () => performance.now();
 
 function save() {
-  try { localStorage.setItem(key,JSON.stringify({completed,timedButton:!relaxed,adventure,ratings})); } catch {}
+  try { localStorage.setItem(key,JSON.stringify({completed,nextJob,timedButton:!relaxed,adventure,ratings})); } catch {}
 }
 function tone(type) {
   if (!sound) return;
@@ -301,11 +307,11 @@ function piece(canvas, id, progress=1, hot=0, damaged=false, isFinished=false) {
   }
   ctx.restore();
 }
-function reset(level=completed) {
+function reset(level=nextJob) {
   clearTimeout(quenchTimer);
   index=level;busyUntil=0;
   eligible=adventure;
-  replay=index<completed;
+  replay=index!==nextJob;
   moves=0;mistakes=0;calibrated=false;wheels=[...(mechanisms[index]||[])];
   stage='heat';heat=18;steps=0;dent=false;turned=false;finishStep=0;
   setMessage('Der Rohling liegt im Feuer.');
@@ -513,7 +519,7 @@ function animate(time){
 }
 function showGame() {
   if(!played) {
-    if(completed===jobs.length){
+    if(nextJob===jobs.length){
       index=jobs.length-1;stage='won';setMessage('Alle zwölf Werkstücke sind in deiner Sammlung.','good');
     } else reset();
     played=true;
@@ -597,7 +603,7 @@ function challengeView(){
     $('challengeTitle').textContent='Glut · '+heat+' von '+limits()[0]+' Punkten';
     $('small').textContent='Klein +'+small;
     $('large').textContent='Groß +'+large;
-    $('challengeHint').textContent='Erreiche das Ziel genau. Noch '+(6-moves)+' Luftstöße und '+(limits()[0]-heat)+' Punkte übrig.';
+    $('challengeHint').textContent='Erreiche das Ziel genau. Noch '+(limits()[0]-heat)+' Punkte · '+(6-moves)+' Luftstöße übrig.';
   }else{
     $('challengeTitle').textContent='Richte alle Markierungen nach oben';
     $('challengeHint').textContent='Jedes Rad dreht sich nach rechts, sein rechter Nachbar nach links. Beginne ganz links. Züge: '+moves;
@@ -624,8 +630,8 @@ function render() {
   const heading=stage==='won'?'Der Wald leuchtet':item.name;
   $('total').textContent=completed+'/'+jobs.length;
   $('collection').setAttribute('aria-label','Sammlung, '+completed+' von '+jobs.length+' Werkstücken');
-  $('start').textContent=played?'Zurück in die Schmiede':completed?'Schmiede fortsetzen':'Schmiede betreten';
-  $('jobKind').textContent=made?'Fertig':'Auftrag';
+  updateTitle();
+  $('jobKind').textContent=made?'Fertig':adventure?'Abenteuer':'Gemütlich';
   $('ordinal').textContent=(index+1)+' / '+jobs.length;
   $('jobTitle').textContent=heading;
   $('story').textContent=stage==='won'?'Das Herz des Winters leuchtet. Vor der Hütte finden die Waldbewohner im Schein der Laterne nach Hause.':item.story;
@@ -696,7 +702,7 @@ function render() {
     action='Fass bei Grün antippen';
     hint='Tippe auf das Fass, wenn der weiße Strich im grünen Feld ist. Du kannst beliebig viele Durchläufe abwarten.';
   }
-  if(stage==='result'&&replay)action=completed===jobs.length?'Zur Sammlung':'Weiter mit Auftrag '+(completed+1);
+  if(stage==='result'&&replay)action=nextJob===jobs.length?'Zur Sammlung':'Weiter mit Auftrag '+(nextJob+1);
   if(stage!=='heat' && stage!=='shape')$('status').textContent=reminder;
   $('status').dataset.kind=statusKind;
   $('stageTitle').textContent=title;$('instruction').textContent=hint;
@@ -724,11 +730,12 @@ function render() {
   piece($('canvas'),index,progress,stage==='heat'?heat:stage==='shape'||stage==='quench'?60:0,dent,made);
 }
 function finishJob() {
+  if(!replay)nextJob=index+1;
   completed=Math.max(completed,index+1);
   const stars=eligible&&adventure?Math.max(1,3-mistakes):1;
   ratings[index]=Math.max(ratings[index],stars);
   save();
-  stage=index===jobs.length-1?'won':'result';
+  stage=index===jobs.length-1 && nextJob===jobs.length?'won':'result';
   const freshEnding=stage==='won';
   setMessage('★'.repeat(stars)+'☆'.repeat(3-stars)+' · '+(freshEnding?'Das Herz des Winters ist fertig.':'Auftrag abgeschlossen.'),'good');
   tone('done');
@@ -760,7 +767,7 @@ function act(direct=false){
 
   if(stage==='won'){openJournal();return;}
   if(stage==='result'){
-    if(completed===jobs.length){openJournal();return;}
+    if(nextJob===jobs.length){openJournal();return;}
     reset();render();$('jobTitle').focus({preventScroll:true});return;
   }
   if(stage==='heat'){
@@ -830,10 +837,26 @@ function secondary(){
   if(stage==='result')openJournal();
   else if(stage==='won')home();
 }
+function updateTitle(){
+  const resume=$('start');
+  resume.hidden=!played && !completed && saved?.nextJob!==0;
+  resume.textContent=played?'Zurück in die Schmiede':nextJob===jobs.length?'Zum Finale':'Fortsetzen · '+jobs[nextJob].name;
+  $('newGame').className=resume.hidden||nextJob===jobs.length?'primary':'quiet';
+}
+$('newGame').onclick=()=>{
+  adventure=true;
+  relaxed=true;
+  nextJob=0;
+  played=true;
+  pose='';
+  reset();
+  save();
+  showGame();
+};
 function home(){
   $('game').hidden=true;$('cover').hidden=false;
-  $('start').textContent=played?'Zurück in die Schmiede':completed?'Schmiede fortsetzen':'Schmiede betreten';
-  $('start').focus({preventScroll:true});window.scrollTo(0,0);
+  updateTitle();
+  ($('start').hidden?$('newGame'):$('start')).focus({preventScroll:true});window.scrollTo(0,0);
 }
 function openJournal(){
   const gallery=$('gallery');
@@ -899,7 +922,7 @@ buttons('.station').forEach(button=>button.addEventListener('click',directAction
 $('timing').addEventListener('click',()=>{
   relaxed=!relaxed;timingStart=now();save();render();
 });
-$('start').textContent=completed?'Schmiede fortsetzen':'Schmiede betreten';
+updateTitle();
 $('total').textContent=completed+'/'+jobs.length;
 $('collection').setAttribute('aria-label','Sammlung, '+completed+' von '+jobs.length+' Werkstücken');
 snow();
