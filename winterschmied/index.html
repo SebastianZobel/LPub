@@ -13,20 +13,31 @@ button{color:inherit;font:inherit;cursor:pointer;touch-action:manipulation}butto
 main{width:min(1370px,100%);margin:auto;padding:0 clamp(14px,3vw,42px) 25px}.mast{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:17px 0}.brand{border:0;background:none;text-align:left;display:flex;gap:11px;align-items:center;padding:0;font:700 clamp(19px,2.4vw,27px)/1 var(--serif)}.sigil{color:var(--amber);font-size:30px}.tools{display:flex;gap:8px;align-items:center}.quiet,.mode{border:1px solid #4d626a;border-radius:8px;background:#1a2934;padding:8px 13px;color:var(--blue);font-size:.875rem;min-height:44px}.quiet:hover,.mode:not(:disabled):hover,.station:not(:disabled):hover{background:#304854}.gain{color:var(--amber);font-variant-numeric:tabular-nums}
 .cover,.scene{position:relative;overflow:hidden;border:1px solid var(--edge);background:#263b47;isolation:isolate;border-radius:16px}.cover{min-height:min(700px,78vh);display:flex;align-items:end}.cover>img,.scene>img{display:block;width:100%;height:100%;object-fit:cover}.cover>img{position:absolute;inset:0;object-position:center 55%;z-index:-3}.cover:before{content:'';position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,#0e1821e8,#101c257a 41%,transparent 73%),linear-gradient(0deg,#101821e8,transparent 58%)}.intro{max-width:765px;padding:clamp(23px,6.6vw,92px);z-index:1}.kicker{font-size:.8125rem;font-weight:750;letter-spacing:.13em;text-transform:uppercase;color:var(--amber)}h1{font:700 clamp(3.35rem,8vw,7.6rem)/.87 var(--serif);letter-spacing:-.055em;margin:12px 0 20px;text-shadow:0 3px 24px #10181b99}.intro p:not(.kicker){max-width:31ch;font-size:clamp(1rem,2vw,1.19rem);color:#e5e3d9;margin-bottom:26px}.primary{border:1px solid #ffcf91;border-radius:8px;background:#f2b56c;color:#241a15;font-weight:800;padding:11px 20px;min-height:48px;box-shadow:0 3px 0 #794e30}.primary:hover{background:#ffd293}.primary:active{translate:0 2px;box-shadow:0 1px 0 #794e30}.primary:disabled{opacity:.52}
 .layout{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(330px,1fr);gap:16px;align-items:start}.left{min-width:0}.scene{aspect-ratio:3/2}.scene>img{object-position:center}.light{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 60% 72%,#ffb25560,transparent 26%);mix-blend-mode:screen;opacity:.38;animation:flicker 2.8s ease-in-out infinite alternate}.scene[data-finished=true] .light{background:radial-gradient(ellipse at 50% 77%,#ffbc5ba8,transparent 53%),radial-gradient(ellipse at 21% 60%,#ffcf6d96,transparent 16%);opacity:1}@keyframes flicker{from{filter:brightness(.7)}to{filter:brightness(1.2)}}.scene:after{content:'';position:absolute;inset:auto 0 0;height:100px;background:linear-gradient(transparent,#101b23c4);pointer-events:none}.scene-title{position:absolute;left:15px;bottom:13px;font:700 1.15rem var(--serif);z-index:1;text-shadow:0 2px 6px #000}.station-row{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}.station{padding:10px 3px;min-height:47px;font-size:.88rem;font-weight:700;border-radius:8px;border:1px solid var(--edge);background:#1b2b35;color:var(--muted)}.station[aria-current=step]{background:#4b3529;border-color:#aa7a56;color:#ffe1b3}.station:disabled:not([aria-current]){opacity:.72}
-.scene-action{position:absolute;z-index:2;min-height:45px;padding:8px 13px;border:1px solid #ffe0ad;background:#1c2330e8;color:#ffe0ad;border-radius:24px;transform:translate(-50%,-50%);box-shadow:0 2px 10px #0008;font-weight:750;font-size:.875rem;white-space:nowrap}.scene-action:hover{background:#533927}.scene[data-stage=heat] .scene-action{left:60%;top:67%}.scene[data-stage=shape] .scene-action{left:44%;top:79%}.scene[data-stage=quench] .scene-action{left:72%;top:82%}.scene[data-stage=finish] .scene-action{left:29%;top:64%}
 .snow,.effects{position:absolute;inset:0;overflow:hidden;pointer-events:none}.snow i{position:absolute;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;background:#eef9ff;opacity:.72;animation:fall var(--d) linear infinite;animation-delay:var(--t)}@keyframes fall{from{transform:translate(0,-15px)}to{transform:translate(42px,75vh);opacity:.2}}.ember{position:absolute;left:var(--x);top:var(--y);width:5px;height:5px;border-radius:50%;background:#ffd187;box-shadow:0 0 6px #ff9a40;animation:fly .58s ease-out forwards}.ember.steam{width:24px;height:24px;background:#effbff9e;box-shadow:none;filter:blur(4px)}@keyframes fly{to{transform:translate(var(--dx),var(--dy)) scale(.25);opacity:0}}
-.panel{border:1px solid var(--edge);border-radius:16px;background:linear-gradient(155deg,#223644,#182630 70%);padding:clamp(15px,2vw,25px);min-width:0}.jobline{display:flex;justify-content:space-between;gap:12px;align-items:center}.ordinal{color:var(--blue);font-size:.875rem;font-weight:650}h2{font:700 clamp(1.7rem,3vw,2.48rem)/1.07 var(--serif);margin:7px 0 8px;letter-spacing:-.027em}.story{color:var(--muted);font-size:.94rem;min-height:3em}.workpiece{position:relative;height:clamp(120px,13vw,177px);border:1px solid #40535b;border-radius:10px;margin:14px 0;overflow:hidden;background:radial-gradient(ellipse at 50% 62%,#43525a,#18232c 70%)}.workpiece[data-stage=heat],.workpiece[data-stage=shape]{background:radial-gradient(ellipse at 50% 68%,#5a3b2a,#1c2329 72%)}.workpiece canvas{width:100%;height:100%;display:block}.workpiece.turn canvas{animation:flip .33s ease-in-out}@keyframes flip{50%{transform:scaleX(.12)}}.workpiece.shake canvas{animation:stroke .19s ease-out}@keyframes stroke{30%{transform:translateY(4px)}65%{transform:translateY(-2px)}}.zones{position:absolute;inset:auto 8px 7px;display:flex;justify-content:center;gap:7px}.zone{font-size:.875rem;background:#1a2832;border:1px solid #9aadb2;border-radius:6px;padding:5px 8px;min-height:35px}.zone[aria-pressed=true]{background:#ffe0a6;color:#241b15;border-color:#ffe0a6}.zone.target:not([aria-pressed=true]){border-style:dashed;border-color:#ffd492;color:#ffe0a6}.guide h3{font:700 1.29rem var(--serif);margin-bottom:3px}.guide p{color:var(--muted);font-size:.9rem;min-height:2.7em}.meter{position:relative;height:14px;background:#111b22;border:1px solid #718288;border-radius:12px;margin:12px 0 4px;overflow:hidden}.band,.fill,.needle{position:absolute;top:0;bottom:0}.band{left:46%;width:21%;background:#709f7b}.fill{left:0;background:linear-gradient(90deg,#ad5134,#ffd27b);opacity:.72}.needle{width:3px;background:#fff0d3;box-shadow:0 0 3px #24160c;left:0;transform:translateX(-1px)}.status{font-size:.875rem;color:var(--blue);min-height:2.7em;line-height:1.35;margin:5px 0 7px}.status[data-kind=good]{color:var(--green)}.status[data-kind=warn]{color:#ffd39e}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions .primary{flex:1}.options{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}.mode{flex:1;padding:6px 8px}.mode[aria-pressed=true]{border-color:#f6bf78;color:#ffdaa4;background:#44342c}.help{font-size:.85rem;color:var(--muted);margin:16px 3px 0}.help summary{cursor:pointer;width:max-content;color:var(--blue)}.help p{max-width:70ch;margin:7px 0}
+.panel{border:1px solid var(--edge);border-radius:16px;background:linear-gradient(155deg,#223644,#182630 70%);padding:clamp(15px,2vw,25px);min-width:0}.jobline{display:flex;justify-content:space-between;gap:12px;align-items:center}.ordinal{color:var(--blue);font-size:.875rem;font-weight:650}h2{font:700 clamp(1.7rem,3vw,2.48rem)/1.07 var(--serif);margin:7px 0 8px;letter-spacing:-.027em}.story{color:var(--muted);font-size:.94rem;min-height:3em}.workpiece{position:relative;height:clamp(120px,13vw,177px);border:1px solid #40535b;border-radius:10px;margin:14px 0;overflow:hidden;background:radial-gradient(ellipse at 50% 62%,#43525a,#18232c 70%)}.workpiece[data-stage=heat],.workpiece[data-stage=shape]{background:radial-gradient(ellipse at 50% 68%,#5a3b2a,#1c2329 72%)}.workpiece canvas{width:100%;height:100%;display:block}.workpiece.turn canvas{animation:flip .33s ease-in-out}@keyframes flip{50%{transform:scaleX(.12)}}.workpiece.shake canvas{animation:stroke .19s ease-out}@keyframes stroke{30%{transform:translateY(4px)}65%{transform:translateY(-2px)}}.guide h3{font:700 1.29rem var(--serif);margin-bottom:3px}.guide p{color:var(--muted);font-size:.9rem;min-height:2.7em}.meter{position:relative;height:14px;background:#111b22;border:1px solid #718288;border-radius:12px;margin:12px 0 4px;overflow:hidden}.band,.fill,.needle{position:absolute;top:0;bottom:0}.band{left:46%;width:21%;background:#709f7b}.fill{left:0;background:linear-gradient(90deg,#ad5134,#ffd27b);opacity:.72}.needle{width:3px;background:#fff0d3;box-shadow:0 0 3px #24160c;left:0;transform:translateX(-1px)}.status{font-size:.875rem;color:var(--blue);min-height:2.7em;line-height:1.35;margin:5px 0 7px}.status[data-kind=good]{color:var(--green)}.status[data-kind=warn]{color:#ffd39e}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions .primary{flex:1}.options{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}.mode{flex:1;padding:6px 8px}.mode[aria-pressed=true]{border-color:#f6bf78;color:#ffdaa4;background:#44342c}.help{font-size:.85rem;color:var(--muted);margin:16px 3px 0}.help summary{cursor:pointer;width:max-content;color:var(--blue)}.help p{max-width:70ch;margin:7px 0}
 dialog{max-width:min(660px,calc(100% - 24px));width:100%;max-height:85dvh;border:1px solid #70838a;border-radius:16px;background:#1c2b36;color:var(--ink);padding:clamp(16px,4vw,30px);box-shadow:0 15px 70px #000a}dialog::backdrop{background:#0b141bd9}.dialogtop{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:11px}.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;padding:0;list-style:none}.gallery li{background:#263c49;border:1px solid #4e636b;padding:6px;border-radius:8px;text-align:center;font-size:.86rem}.gallery li.locked{background:#202e36;color:var(--muted)}.gallery canvas{display:block;width:100%;height:61px}.gallery span{display:block;min-height:28px}.locked canvas{opacity:.25}.credits{color:var(--muted);font-size:.85rem}
-@media (max-width:840px){.layout{grid-template-columns:1fr;max-width:670px;margin:auto}.scene{aspect-ratio:1.8}.scene>img{object-position:50% 73%}.scene[data-stage=shape] .scene-action{top:73%}.scene[data-stage=heat] .scene-action{top:60%}.cover{min-height:75svh}.cover:before{background:linear-gradient(0deg,#101821f5 1%,#1018218c 43%,transparent 75%)}.intro{padding:26px}.workpiece{height:142px}.story{min-height:0}}
-@media (max-width:480px){.mast{padding:11px 0}.brand{font-size:17px;gap:4px}.sigil{font-size:20px}.tools{gap:4px}.quiet{padding:5px 7px}.desktop-label{display:none}.scene-title{font-size:1rem}.scene-action{min-height:40px;padding:5px 10px}.panel{padding:14px}.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:840px){.layout{grid-template-columns:1fr;max-width:670px;margin:auto}.scene{aspect-ratio:1.8}.scene>img{object-position:50% 73%}.cover{min-height:75svh}.cover:before{background:linear-gradient(0deg,#101821f5 1%,#1018218c 43%,transparent 75%)}.intro{padding:26px}.workpiece{height:142px}.story{min-height:0}}
+@media (max-width:480px){.mast{padding:11px 0}.brand{font-size:17px;gap:4px}.sigil{font-size:20px}.tools{gap:4px}.quiet{padding:5px 7px}.desktop-label{display:none}.scene-title{font-size:1rem}.panel{padding:14px}.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
 
 .scene>img,#theatre{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 73%;transform-origin:42% 65%;transform:scale(1.34)}
 #theatre{pointer-events:none}
-.scene .scene-action{top:8%!important;left:auto!important;right:2%;transform:translateY(-28%);font-size:.875rem}
 .scene .light{transform:scale(1.34);transform-origin:42% 65%}
 .scene:after{height:50px}
 .scene .snow{clip-path:polygon(0 0,100% 0,100% 15%,0 36%)}
+
+.scene,.workpiece{overflow:clip}
+.scene .scene-title{top:9px;bottom:auto;left:50%;transform:translateX(-50%);background:#14212bec;padding:7px 14px;border:1px solid #ffdc9880;border-radius:20px;white-space:nowrap;font:700 clamp(14px,1.3vw,17px) system-ui;pointer-events:none}
+.scene-action,.strike-point{position:absolute;z-index:3;transform:translate(-50%,-50%);width:56px;height:56px;border:0;border-radius:50%;padding:0;background:transparent;display:grid;place-items:center;-webkit-tap-highlight-color:transparent}
+.scene-action:before,.strike-point:before{content:'';width:27px;height:27px;border:3px solid #fff9d8;background:#ffb6204d;box-shadow:0 0 0 3px #663507,0 0 15px 6px #ffbe47;border-radius:50%;animation:pulse 1.3s infinite ease-in-out}
+.scene-action:after,.strike-point:after{content:'';position:absolute;width:8px;height:8px;border-radius:50%;background:white;box-shadow:0 0 3px #532912}
+@keyframes pulse{50%{transform:scale(.84);box-shadow:0 0 0 3px #663507,0 0 0 10px #ffdb7966}}
+.scene-action:hover:before,.strike-point:hover:before{background:#ffbf40ad}
+.scene[data-stage=shape] .scene-action:before,.strike-point:before{width:20px;height:20px}
+.scene.busy .scene-action,.workpiece.busy .strike-point{opacity:0;pointer-events:none}
+.scene-title{max-width:98%;text-align:center}
+.scene:after{pointer-events:none}
+@media(max-width:480px){.scene{aspect-ratio:1.55}.scene .scene-title{top:5px;padding:5px 9px;font-size:13px}.workpiece{height:115px}.layout{gap:9px}.station{font-size:13px}}
 </style>
 </head>
 <body>
@@ -70,9 +81,7 @@ dialog{max-width:min(660px,calc(100% - 24px));width:100%;max-height:85dvh;border
 <div class="jobline"><span class="kicker" id="jobKind">Auftrag</span><span class="ordinal" id="ordinal"></span></div>
 <h2 id="jobTitle" tabindex="-1"></h2>
 <p class="story" id="story"></p>
-<div class="workpiece" id="piece"><canvas id="canvas" width="640" height="270" aria-hidden="true"></canvas><div class="zones" id="zones" aria-label="Schlagstellen" hidden>
-<button class="zone" data-zone="0">Links</button><button class="zone" data-zone="1">Mitte</button><button class="zone" data-zone="2">Rechts</button>
-</div></div>
+<div class="workpiece" id="piece"><canvas id="canvas" width="640" height="270" aria-hidden="true"></canvas><button id="point" class="strike-point" hidden></button></div>
 <div class="guide">
 <h3 id="stageTitle"></h3>
 <p id="instruction"></p>
@@ -80,15 +89,12 @@ dialog{max-width:min(660px,calc(100% - 24px));width:100%;max-height:85dvh;border
 <p class="status" id="status" role="status" aria-atomic="true"></p>
 </div>
 <div class="actions"><button class="primary" id="action"></button><button class="quiet" id="secondary" hidden></button></div>
-<div class="options" id="modes" aria-label="Mechanischer Arm" hidden>
-<button class="mode" data-mode="grip">Greifzange</button><button class="mode" data-mode="precision">Präzision</button><button class="mode" data-mode="power">Kraft</button>
-</div>
 </article>
 </div>
-<details class="help"><summary>Steuerung &amp; Spielmodus</summary>
-<p>Tippe auf die Werkzeugtaste oder die markierte Station. Mit der Leertaste löst du die Werkzeugtaste aus, wenn sie den Fokus hat. Tab wechselt zwischen den Bedienelementen.</p>
-<button class="quiet" id="timing" aria-pressed="false">Entspannter Modus aus</button>
-<p>Im entspannten Modus entfällt das Timing am Amboss. Temperatur, Schlagstellen und Armwerkzeuge spielen weiterhin eine Rolle.</p></details>
+<details class="help"><summary>So spielst du</summary>
+<p>Tippe auf den leuchtenden Kreis in der Hütte. Beim Schmieden kannst du auch direkt auf die Markierung in der vergrößerten Ansicht tippen. Jeder Tipp löst einen Schlag aus.</p>
+<button class="quiet" id="timing" aria-pressed="false"></button>
+<p>Für mehr Herausforderung kannst du das Timing für die Taste „Zuschlagen“ aktivieren. Dann triffst du mit dieser Taste, wenn der Strich im grünen Feld steht. Die leuchtenden Kreise funktionieren jederzeit.</p></details>
 </section>
 <dialog id="journal" aria-labelledby="journalTitle"><div class="dialogtop"><h2 id="journalTitle">Werkstücksammlung</h2><form method="dialog"><button class="quiet">Schließen</button></form></div>
 <p id="journalText" class="credits"></p><ol class="gallery" id="gallery"></ol></dialog>
@@ -131,20 +137,22 @@ const key = 'feuer-im-frost.v1';
 let saved;
 try { saved = JSON.parse(localStorage.getItem(key)); } catch {}
 let completed = Number.isInteger(saved?.completed) ? Math.min(jobs.length,Math.max(0,saved.completed)) : 0;
-let relaxed = saved?.relaxed === true || (saved?.relaxed == null && matchMedia('(prefers-reduced-motion: reduce)').matches);
+let relaxed = saved?.timedButton !== true;
+let strikeOffset = 0;
+let busyUntil = 0;
 let played = false;
 let sound = false;
 let audio;
 let quenchTimer;
 let stage;
 let index;
-let heat, steps, selected, mode, dent, turned, finishStep, reminder, statusKind, timingStart;
+let heat, steps, dent, turned, finishStep, reminder, statusKind, timingStart;
 let anim;
 const job = () => jobs[index];
 const now = () => performance.now();
 
 function save() {
-  try { localStorage.setItem(key,JSON.stringify({completed,relaxed})); } catch {}
+  try { localStorage.setItem(key,JSON.stringify({completed,timedButton:!relaxed})); } catch {}
 }
 function tone(type) {
   if (!sound) return;
@@ -247,7 +255,7 @@ function piece(canvas, id, progress=1, hot=0, damaged=false, isFinished=false) {
 }
 function reset() {
   clearTimeout(quenchTimer);
-  index=completed;stage='heat';heat=18;steps=0;selected=1;mode='grip';dent=false;turned=false;finishStep=0;
+  index=completed;stage='heat';heat=18;steps=0;dent=false;turned=false;finishStep=0;
   setMessage('Der Rohling liegt im Feuer.');
 }
 function setMessage(message='',kind='') {
@@ -399,7 +407,7 @@ function drawSmith(time) {
   if(dip)cut('M191 423 Q248 443 307 422 V505 H191Z');
   // Red sleeve and gripping fingers, with a separate hammer pivot.
   const sx=339+lean*175,sy=249+breath;
-  const wristX=243+216*swing+19*pump+25*craft,wristY=173+119*swing+breath+39*pump+18*craft;
+  const wristX=243+(216+strikeOffset)*swing+19*pump+25*craft,wristY=173+119*swing+breath+39*pump+18*craft;
   const elbowX=270+100*swing,elbowY=255+51*swing+13*pump;
   function sleeve(x,y,X,Y){
     rod(x,y,X,Y,29,'#9b3b22');
@@ -427,7 +435,7 @@ function drawSmith(time) {
     c.save();c.globalAlpha=1-p;
     for(let k=0;k<9;k++){
       const angle=Math.PI*(1.04+k*.115);
-      const x=543+Math.cos(angle)*(27+95*p),y=323+Math.sin(angle)*(23+95*p)+25*p*p;
+      const x=543+strikeOffset+Math.cos(angle)*(27+95*p),y=323+Math.sin(angle)*(23+95*p)+25*p*p;
       form('M'+x+' '+y+' l'+Math.cos(angle)*16+' '+Math.sin(angle)*16,null,k%2?'#fff7b2':'#ffb32a',5);
     }
     c.translate(592+20*p,244-50*p);c.rotate(-.17);
@@ -456,6 +464,34 @@ function showGame() {
   $('jobTitle').focus({preventScroll:true});
   window.scrollTo(0,0);
 }
+
+// The overlay uses the same cover scaling and crop as the painted workshop.
+function placeTarget(){
+  if($('game').hidden)return;
+  const scene=$('scene').getBoundingClientRect();
+  const box=theatre.getBoundingClientRect();
+  const scale=Math.max(box.width/1536,box.height/1024);
+  const target=job().hits[steps] ?? 1;
+  let x=749+(target-1)*32, y=753;
+  if(stage==='heat' && heat<limits()[0]){x=920;y=705;}
+  if(stage==='quench'){x=449;y=851;}
+  if(stage==='finish'||(stage==='shape'&&hasTurn())){x=671;y=706;}
+  if(stage==='result'||stage==='won'){x=749;y=753;}
+  const left=box.left-scene.left+$('scene').scrollLeft-1+(box.width-1536*scale)*.5+x*scale;
+  const top=box.top-scene.top+$('scene').scrollTop-1+(box.height-1024*scale)*.73+y*scale;
+  $('hotspot').style.left=left+'px';
+  $('hotspot').style.top=top+'px';
+  if(!$('point').hidden){
+    const xPos=steps===0?(target-1)*38:[-39,0,39][target];
+    const yPos=steps===0?0:({
+      2:[22,0,22],5:[0,0,0],6:[-10,0,-13],7:[-8,0,-8],9:[12,0,-20],10:[10,0,10]
+    }[index]?.[target] ?? 0);
+    $('point').style.left=(50+xPos*100/($('canvas').width*168/$('canvas').height))+'%';
+    $('point').style.top=(45+yPos*(.26+.74*steps/job().hits.length)*100/168)+'%';
+  }
+}
+new ResizeObserver(placeTarget).observe($('scene'));
+function readyForAnvil(){return stage==='heat' && heat>=limits()[0] && heat<=limits()[1];}
 function render() {
   const item=job();
   const made=stage==='result'||stage==='won';
@@ -472,17 +508,18 @@ function render() {
   $('piece').dataset.stage=stage;
   $('sound').textContent=sound?'Ton an':'Ton aus';
   $('sound').setAttribute('aria-pressed',String(sound));
-  $('timing').textContent='Entspannter Modus '+(relaxed?'an':'aus');
-  $('timing').setAttribute('aria-pressed',String(relaxed));
-  let title='', hint='', action='', secondary='', sceneAction='', useMeter=false;
-  const hasZones=stage==='shape' && item.hits.some(zone=>zone!==1);
-  const armVisible=stage==='finish'||(stage==='shape'&&(item.turn||item.heavy));
+  $('timing').textContent='Timing für die Taste '+(relaxed?'aus':'an');
+  $('timing').setAttribute('aria-pressed',String(!relaxed));
+  let title='', hint='', action='', secondary='', useMeter=false;
+  const striking=stage==='shape' && !dent && !hasTurn();
+
   if(stage==='heat'){
     const [min,max]=limits();
     const phase=heat<min?'Zu kalt':heat>max?'Zu heiß':'Goldorange';
-    title='Metall erhitzen';hint='Fache das Feuer an. Sobald die Temperatur im grünen Bereich liegt, geht es zum Amboss.';
-    action='Blasebalg drücken';secondary=heat>max?'Abkühlen lassen':'Auf den Amboss';
-    sceneAction='Blasebalg';useMeter=true;
+    title='Metall erhitzen';
+    action=readyForAnvil()?'Auf den Amboss':'Blasebalg drücken';
+    hint=readyForAnvil()?'Das Metall glüht. Tippe auf den Amboss.':'Tippe dreimal auf das Feuer, bis das Metall goldorange glüht.';
+    useMeter=true;
     $('band').style.left=min+'%';$('band').style.width=(max-min)+'%';
     $('fill').style.width=heat+'%';$('needle').style.left=heat+'%';
     if($('status').textContent!==phase+' · '+reminder) $('status').textContent=phase+' · '+reminder;
@@ -490,29 +527,30 @@ function render() {
     title='Am Amboss';
     const target=item.hits[steps];
     if(hasTurn()){
-      hint='Die Rückseite fehlt noch. Drehe das Werkstück mit der Greifzange.';
-      action='Werkstück drehen';sceneAction='Drehen';
+      hint='Tippe auf die Zange, um das Werkstück zu drehen.';
+      action='Werkstück drehen';
     } else if(dent){
       hint='Arbeite die Delle aus. Danach machst du an derselben Stelle weiter.';
-      action='Delle glätten';sceneAction='Glätten';
+      action='Delle glätten';
     } else {
-      hint='Schlage '+zones[target]+(relaxed?'.':', wenn der helle Strich im grünen Feld steht.');
-      if(requiredMode()==='power')hint+=' Nutze dafür den Kraftmodus.';
-      action='Zuschlagen';sceneAction='Hammer';useMeter=!relaxed;
+      hint='Tippe auf den leuchtenden Punkt '+zones[target]+'. Der Schmied schlägt sofort zu.';
+      if(requiredMode()==='power')hint+=' Der Schmied nutzt den Kraftmodus.';
+      if(!relaxed)hint+=' Für die Taste zählt der grüne Bereich.';
+      action=relaxed?'Zuschlagen '+zones[target]:'Zuschlagen';useMeter=!relaxed;
       const [left,right]=targetBand();
       $('band').style.left=(left*100)+'%';$('band').style.width=((right-left)*100)+'%';$('fill').style.width='0';
     }
     $('status').textContent=steps+'/'+item.hits.length+' Schläge'+(reminder?' · '+reminder:'');
   } else if(stage==='quench'){
     title='Metall abschrecken';hint='Tauche das geformte Werkstück ins Wasserfass.';
-    action='Ins Wasser tauchen';sceneAction='Wasserfass';
+    action='Ins Wasser tauchen';
   } else if(stage==='cooling'){
     title='Metall kühlt ab';hint='Warte einen Moment, bis der Dampf sich legt.';
     action='Kühlt ab …';
   } else if(stage==='finish'){
     const [tool,operation]=item.finish[finishStep];
-    title='An der Werkbank';hint='Wähle am Messingarm „'+modeNames[tool]+'“.';
-    action=operation;sceneAction='Werkbank';
+    title='An der Werkbank';hint='Tippe auf den Messingarm. Der Schmied nutzt dafür „'+modeNames[tool]+'“.';
+    action=operation;
   } else if(stage==='result'){
     title=item.name+' geschmiedet';hint='Das Werkstück kommt in deine Sammlung.';
     action='Nächster Auftrag';secondary='Sammlung ansehen';
@@ -526,18 +564,18 @@ function render() {
   $('meter').hidden=!useMeter;
   $('action').textContent=action;$('action').disabled=stage==='cooling';
   $('secondary').hidden=!secondary;$('secondary').textContent=secondary;
-  $('hotspot').hidden=!sceneAction;$('hotspot').textContent=sceneAction;
-  $('hotspot').setAttribute('aria-label',action);
-  $('zones').hidden=!hasZones;$('modes').hidden=!armVisible;
-  buttons('.zone').forEach(button=>{
-    const value=Number(button.dataset.zone);
-    button.disabled=hasTurn()||dent;
-    button.setAttribute('aria-pressed',String(value===selected));
-    button.classList.toggle('target',stage==='shape'&&value===item.hits[steps]);
-  });
-  buttons('.mode').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.mode===mode)));
+  const directLabel=striking?'Schlag '+(steps+1)+' von '+item.hits.length+' · '+zones[item.hits[steps]]:action;
+  const fireHint='Feuer antippen · '+Math.round((heat-18)/13)+'/3';
+  $('scene').querySelector('.scene-title').textContent=stage==='heat'&&!readyForAnvil()?fireHint:directLabel;
+  $('hotspot').hidden=stage==='cooling';
+  $('hotspot').setAttribute('aria-label',directLabel+' im Bild');
+  $('point').hidden=!striking;
+  $('point').setAttribute('aria-label',directLabel+' am Werkstück');
+
+
+  placeTarget();
   for(const button of buttons('.station')){
-    const active=button.dataset.station===(stage==='cooling'?'quench':stage);
+    const active=button.dataset.station===(readyForAnvil()?'shape':stage==='cooling'?'quench':stage);
     button.disabled=!active||stage==='cooling';
     if(active)button.setAttribute('aria-current','step');
     else button.removeAttribute('aria-current');
@@ -555,8 +593,28 @@ function finishJob() {
   scatter(47,65);
   if(freshEnding){scatter(34,49);scatter(74,54);scatter(22,72);}
 }
-function act(){
+function directAction(){
+  act(true);
+}
+function act(direct=false){
+  if(now()<busyUntil)return;
+  if(readyForAnvil()){
+    stage='shape';
+    timingStart=now();
+    setMessage('Der Rohling liegt auf dem Amboss.');
+    render();
+    return;
+  }
+  if(stage==='shape'||stage==='finish'){
+    const delay=stage==='shape'?420:350;
+    busyUntil=now()+delay;
+    for(const node of [$('scene'),$('piece')]) {
+      node.classList.add('busy');
+      setTimeout(()=>node.classList.remove('busy'),delay);
+    }
+  }
   if(stage==='cooling')return;
+
   if(stage==='won'){openJournal();return;}
   if(stage==='result'){
     reset();render();$('jobTitle').focus({preventScroll:true});return;
@@ -564,37 +622,33 @@ function act(){
   if(stage==='heat'){
     heat=Math.min(100,heat+13);
     const [min,max]=limits();
-    setMessage(heat>max?'Lass den Rohling kurz abkühlen.':heat>=min?'Jetzt kannst du zum Amboss wechseln.':'Drücke den Blasebalg erneut.',heat>max?'warn':heat>=min?'good':'');
+    setMessage(heat>=min?'Jetzt kannst du zum Amboss wechseln.':'Tippe erneut auf das Feuer.',heat>=min?'good':'');
     perform('pump');tone('fire');scatter(65,69);
   } else if(stage==='shape') {
-    hammer();
+    hammer(direct===true);
   } else if(stage==='quench'){
     stage='cooling';
     setMessage('Das Metall zischt im Wasser.');
     perform('dip');tone('water');setTimeout(()=>scatter(25,89,true),240);
     quenchTimer=setTimeout(()=>{
       if(job().finish?.length){
-        stage='finish';mode='grip';setMessage('Schritt 1 von '+job().finish.length+'.');
+        stage='finish';setMessage('Schritt 1 von '+job().finish.length+'.');
       }else finishJob();
       render();
       if(!$('game').hidden&&document.activeElement===document.body)$('action').focus({preventScroll:true});
     },780);
   } else if(stage==='finish'){
-    if(mode!==requiredMode()){
-      setMessage('Wähle „'+modeNames[requiredMode()]+'“.','warn');tone('miss');
-    }else{
-      perform('detail');tone('strike');finishStep++;
-      if(finishStep===job().finish.length)finishJob();
-      else setMessage('Schritt '+(finishStep+1)+' von '+job().finish.length+'.','good');
-    }
+    perform('detail');
+    tone('strike');
+    finishStep++;
+    if(finishStep===job().finish.length)finishJob();
+    else setMessage('Schritt '+(finishStep+1)+' von '+job().finish.length+'.','good');
   }
   render();
 }
-function hammer(){
+function hammer(direct){
+  strikeOffset=(job().hits[steps]-1)*32;
   if(hasTurn()){
-    if(mode!=='grip'){
-      setMessage('Zum Drehen brauchst du die Greifzange.','warn');tone('miss');return;
-    }
     $('piece').classList.add('turn');setTimeout(()=>$('piece').classList.remove('turn'),350);
     perform('turn');turned=true;timingStart=now();setMessage('Das Werkstück ist gewendet.','good');tone('strike');return;
   }
@@ -604,14 +658,14 @@ function hammer(){
   const [left,right]=targetBand();
   const strike=marker(now());
   perform('hammer');
-  const correctTool=mode===requiredMode();
-  const correctZone=selected===job().hits[steps];
-  const inRange=relaxed || (strike>=left && strike<=right);
+
+
+  const inRange=direct || relaxed || (strike>=left && strike<=right);
   $('piece').classList.remove('shake');
   requestAnimationFrame(()=>$('piece').classList.add('shake'));
-  if(!correctTool||!correctZone||!inRange){
+  if(!inRange){
     dent=true;
-    const mistake=!correctTool?'Nutze „'+modeNames[requiredMode()]+'“.':!correctZone?'Falsche Schlagstelle.':'Der Schlag lag außerhalb des grünen Feldes.';
+    const mistake='Der Schlag lag außerhalb des grünen Feldes.';
     setMessage(mistake+' Eine kleine Delle ist entstanden.','warn');tone('miss');return;
   }
   steps++;setMessage('Sauberer Schlag.','good');setTimeout(()=>tone('strike'),225);
@@ -620,16 +674,7 @@ function hammer(){
   }
 }
 function secondary(){
-  if(stage==='heat'){
-    const [min,max]=limits();
-    if(heat>max){
-      heat=Math.max(min,heat-13);setMessage(heat>max?'Lass den Rohling weiter abkühlen.':'Jetzt kannst du zum Amboss wechseln.',heat>max?'warn':'good');
-    } else if(heat>=min){
-      stage='shape';timingStart=now();setMessage('Der Rohling liegt auf dem Amboss.');
-    } else setMessage('Der Rohling lässt sich noch nicht formen.','warn');
-    render();
-    if($('secondary').hidden)$('action').focus({preventScroll:true});
-  } else if(stage==='result')openJournal();
+  if(stage==='result')openJournal();
   else if(stage==='won')home();
 }
 function home(){
@@ -666,14 +711,9 @@ $('sound').addEventListener('click',()=>{
 $('collection').addEventListener('click',openJournal);
 $('action').addEventListener('click',act);
 $('secondary').addEventListener('click',secondary);
-$('hotspot').addEventListener('click',act);
-buttons('.station').forEach(button=>button.addEventListener('click',act));
-buttons('.zone').forEach(button=>button.addEventListener('click',()=>{
-  selected=Number(button.dataset.zone);render();
-}));
-buttons('.mode').forEach(button=>button.addEventListener('click',()=>{
-  mode=button.dataset.mode;render();
-}));
+$('hotspot').addEventListener('click',directAction);
+$('point').addEventListener('click',directAction);
+buttons('.station').forEach(button=>button.addEventListener('click',directAction));
 $('timing').addEventListener('click',()=>{
   relaxed=!relaxed;timingStart=now();save();render();
 });
