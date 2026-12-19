@@ -730,7 +730,7 @@ function finishJob() {
   save();
   stage=index===jobs.length-1?'won':'result';
   const freshEnding=stage==='won';
-  setMessage('★'.repeat(stars)+'☆'.repeat(3)+' · '+(freshEnding?'Das Herz des Winters ist fertig.':'Auftrag abgeschlossen.'),'good');
+  setMessage('★'.repeat(stars)+'☆'.repeat(3-stars)+' · '+(freshEnding?'Das Herz des Winters ist fertig.':'Auftrag abgeschlossen.'),'good');
   tone('done');
   scatter(47,65);
   if(freshEnding){scatter(34,49);scatter(74,54);scatter(22,72);}
